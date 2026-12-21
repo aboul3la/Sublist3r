@@ -19,7 +19,7 @@ import dns.resolver
 import dns.rdatatype
 import json
 
-#Python 2.x and 3.x compatiablity
+#Python 2.x and 3.x compatibility
 #We need the Queue library for exception handling
 try:
     import queue as Queue
@@ -29,7 +29,7 @@ except:
 #The 'multiprocessing' library does not rely upon a Global Interpreter Lock (GIL)
 import multiprocessing
 
-#Microsoft compatiablity
+#Microsoft compatibility
 if  sys.platform.startswith('win'):
     #Drop-in replacement,  subbrute + multiprocessing throws exceptions on windows.
     import threading
@@ -115,7 +115,7 @@ class verify_nameservers(multiprocessing.Process):
         return added_resolver
 
     def run(self):
-        #Every user will get a different set of resovlers, this helps redistribute traffic.
+        #Every user will get a different set of resolvers, this helps redistribute traffic.
         random.shuffle(self.resolver_list)
         if not self.verify(self.resolver_list):
             #This should never happen,  inform the user.
@@ -131,7 +131,7 @@ class verify_nameservers(multiprocessing.Process):
     #Only add the nameserver to the queue if we can detect wildcards. 
     #Returns False on error.
     def find_wildcards(self, host):
-        #We want sovle the following three problems:
+        #We want to solve the following three problems:
         #1)The target might have a wildcard DNS record.
         #2)The target maybe using geolocaiton-aware DNS.
         #3)The DNS server we are testing may respond to non-exsistant 'A' records with advertizements.
@@ -342,7 +342,7 @@ class lookup(multiprocessing.Process):
                     for a in response:
                         a = str(a)
                         if a in self.wildcards:
-                            trace("resovled wildcard:", hostname)
+                            trace("resolved wildcard:", hostname)
                             reject= True
                             #reject this domain.
                             break;
@@ -425,7 +425,7 @@ def run(target, record_type = None, subdomains = "names.txt", resolve_list = "re
     subdomains = check_open(subdomains)
     resolve_list = check_open(resolve_list)
     if (len(resolve_list) / 16) < process_count:
-        sys.stderr.write('Warning: Fewer than 16 resovlers per thread, consider adding more nameservers to resolvers.txt.\n')
+        sys.stderr.write('Warning: Fewer than 16 resolvers per thread, consider adding more nameservers to resolvers.txt.\n')
     if os.name == 'nt':
         wildcards = {}
         spider_blacklist = {}
